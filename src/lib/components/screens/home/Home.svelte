@@ -103,7 +103,7 @@
                 <a
                     href={tabHref(tab.code)}
                     aria-current={active === tab.code ? "page" : undefined}
-                    data-sveltekit-noscroll
+                    data-sveltekit-reset="false"
                     data-sveltekit-replacestate
                     class="text-muted aria-[current=page]:text-ink aria-[current=page]:border-accent inline-flex min-h-11 items-center border-b-[3px] border-transparent font-semibold"
                 >
