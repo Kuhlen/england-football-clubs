@@ -1,71 +1,55 @@
 @import "tailwindcss";
+@import "@fontsource/barlow/400.css";
+@import "@fontsource/barlow/500.css";
+@import "@fontsource/barlow/600.css";
+@import "@fontsource/barlow-condensed/600.css";
+@import "@fontsource/barlow-condensed/700.css";
 
-body {
-    font-family: "Inter", sans-serif;
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+    --color-bg: #f3f4f1;
+    --color-surface: #ffffff;
+    --color-ink: #141816;
+    --color-muted: #545c57;
+    --color-line: #e1e4df;
+    --color-accent: #17784a;
+    --font-sans: "Barlow", ui-sans-serif, system-ui, sans-serif;
+    --font-display: "Barlow Condensed", "Barlow", ui-sans-serif, system-ui, sans-serif;
+    --radius-surface: 8px;
 }
 
-.card-hover {
-    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+/* Dark overrides reassign the same vars, so utilities need no dark: prefix. */
+:root.dark {
+    --color-bg: #0f1211;
+    --color-surface: #181c1a;
+    --color-ink: #eef1ee;
+    --color-muted: #a0a8a3;
+    --color-line: #29302c;
+    --color-accent: #45c487;
+    color-scheme: dark;
 }
 
-.card-hover:hover {
-    transform: translateY(-12px) scale(1.02);
-    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4);
-}
-
-.glow-effect {
-    box-shadow: 0 0 30px rgba(59, 130, 246, 0.3);
-}
-
-.animate-float {
-    animation: float 8s ease-in-out infinite;
-}
-
-@keyframes float {
-    0%,
-    100% {
-        transform: translateY(0px) rotate(0deg);
+@layer base {
+    body {
+        background-color: var(--color-bg);
+        color: var(--color-ink);
+        font-family: var(--font-sans);
     }
-    50% {
-        transform: translateY(-30px) rotate(180deg);
+
+    a[href],
+    button,
+    summary,
+    label[for] {
+        cursor: pointer;
     }
-}
 
-.gradient-text {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-}
-
-.club-logo {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    transition: all 0.3s ease;
-}
-
-.club-card:hover .club-logo {
-    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-    transform: scale(1.1);
-}
-
-.search-glow:focus {
-    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
-}
-
-.league-badge {
-    background: linear-gradient(45deg, #ff6b6b, #ffd93d, #6bcf7f, #4d96ff);
-    background-size: 400% 400%;
-    animation: gradientShift 3s ease infinite;
-}
-
-@keyframes gradientShift {
-    0% {
-        background-position: 0% 50%;
+    button:disabled {
+        cursor: not-allowed;
     }
-    50% {
-        background-position: 100% 50%;
-    }
-    100% {
-        background-position: 0% 50%;
+
+    :focus-visible {
+        outline: 2px solid var(--color-accent);
+        outline-offset: 2px;
     }
 }

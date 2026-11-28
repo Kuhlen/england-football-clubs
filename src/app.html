@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en-GB">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>England Football Clubs</title>
+        <link rel="icon" href="%sveltekit.assets%/logo.svg" />
+        <link rel="apple-touch-icon" href="%sveltekit.assets%/pwa-192x192.png" />
+        <link rel="manifest" href="%sveltekit.assets%/manifest.webmanifest" />
+        <meta name="theme-color" content="#f3f4f1" />
+        <script>
+            // Runs before paint so a saved dark theme does not flash light.
+            try {
+                if (localStorage.getItem("theme") === "dark") document.documentElement.classList.add("dark");
+            } catch {
+                // Storage blocked: stay light.
+            }
+        </script>
+        %sveltekit.head%
+    </head>
+    <body data-sveltekit-preload-data="tap">
+        <div style="display: contents">%sveltekit.body%</div>
+    </body>
+</html>

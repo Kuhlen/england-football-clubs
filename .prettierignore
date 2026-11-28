@@ -5,3 +5,6 @@ node_modules/
 *.min.css
 .env
 .env.*
+docs/superpowers/
+.superpowers/
+.prettierrc

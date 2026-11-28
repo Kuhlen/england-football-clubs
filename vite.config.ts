@@ -1,41 +1,19 @@
-import { defineConfig } from "vite";
-import { svelte } from "@sveltejs/vite-plugin-svelte";
+import adapter from "@sveltejs/adapter-vercel";
+import { sveltekit } from "@sveltejs/kit/vite";
 import tailwindcss from "@tailwindcss/vite";
-import { VitePWA } from "vite-plugin-pwa";
+import { defineConfig } from "vite";
 
-// https://vite.dev/config/
 export default defineConfig({
     plugins: [
-        svelte(),
         tailwindcss(),
-        VitePWA({
-            registerType: "autoUpdate",
-            manifest: {
-                name: "England Football Clubs",
-                short_name: "England Clubs",
-                theme_color: "#111827",
-                background_color: "#111827",
-                display: "standalone",
-                start_url: "/",
-                icons: [
-                    {
-                        src: "pwa-192x192.png",
-                        sizes: "192x192",
-                        type: "image/png",
-                    },
-                    {
-                        src: "pwa-512x512.png",
-                        sizes: "512x512",
-                        type: "image/png",
-                    },
-                    {
-                        src: "pwa-512x512.png",
-                        sizes: "512x512",
-                        type: "image/png",
-                        purpose: "any maskable",
-                    },
-                ],
+        sveltekit({
+            compilerOptions: {
+                // Force runes mode for the project, except for libraries.
+                runes: ({ filename }) => (filename.split(/[/\\]/).includes("node_modules") ? undefined : true),
             },
+            adapter: adapter(),
+            // Absolute asset URLs: the SW serves the /favorites shell at other paths.
+            paths: { relative: false },
         }),
     ],
 });
